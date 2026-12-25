@@ -10,10 +10,10 @@ import Categories from "./pages/categories.jsx";
 import Sellitems from "./pages/sellitems.jsx";
 import ProductDetails from './pages/productdetails.jsx'
 import Favorites from './pages/favorites.jsx'
-import Messages from "../src/Pages/messages.jsx";
-import Notifications from "../src/Pages/notifications.jsx";
-import Signin from "../src/Pages/signin.jsx";
-import Signup from "../src/Pages/signup.jsx";
+import Messages from "./Pages/messages.jsx";
+import Notifications from "./Pages/notifications.jsx";
+import Signin from "./Pages/signin.jsx";
+import Signup from "./Pages/signup.jsx";
 
 import Toast from "./components/Toast.jsx";
 import { useFavorites } from "./context/FavoritesContext.jsx";

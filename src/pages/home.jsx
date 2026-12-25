@@ -156,6 +156,7 @@ const home = () => {
                                 className="focus:outline-none flex-1 min-w-0 w-full text-sm"
                                 type="text"
                                 placeholder="Search textbooks, furniture, tech…"
+                                
                             />
 
                         </div>

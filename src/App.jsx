@@ -10,7 +10,7 @@ import Categories from "./pages/categories.jsx";
 import Sellitems from "./pages/sellitems.jsx";
 import ProductDetails from './pages/productdetails.jsx'
 import Favorites from './pages/favorites.jsx'
-import Messages from "./Pages/messages.jsx";
+import Messages from "./pages/messages.jsx";
 import Notifications from "./pages/notifications.jsx";
 import Signin from "./pages/signin.jsx";
 import Signup from "./pages/signup.jsx";

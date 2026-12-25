@@ -654,13 +654,13 @@ const home = () => {
                             alt=""
                         />
 
-                        <div className='bg-[#FFFFFF] rounded-lg absolute bottom-5 left-5 px-3 py-2 cursor-pointer'>
+                        <div className='bg-[#FFFFFF] rounded-lg absolute bottom-5 left-5 px-4 py-2 cursor-pointer'>
 
-                            <p className='text-[#2C2C2C] font-bold'>
+                            <p className='text-[#2C2C2C]'>
                                 Your listing went live
                             </p>
 
-                            <p className='text-[#6B6B6B] text-sm'>
+                            <p className='text-[#6B6B6B] text-xs'>
                                 12 students saved it in the first hour
                             </p>
 

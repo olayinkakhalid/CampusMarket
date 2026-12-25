@@ -15,34 +15,59 @@ import Notifications from "../src/Pages/notifications.jsx";
 import Signin from "../src/Pages/signin.jsx";
 import Signup from "../src/Pages/signup.jsx";
 
+import Toast from "./components/Toast.jsx";
+import { useFavorites } from "./context/FavoritesContext.jsx";
+import { FavoritesProvider } from "./context/FavoritesContext.jsx";
+
+
+function ToastContainer() {
+    const { toast, toastId, closeToast } = useFavorites();
+
+    return (
+        <Toast
+            key={toastId}
+            message={toast}
+            onClose={closeToast}
+        />
+    );
+}
+
 
 
 function App() {
   return (
     <BrowserRouter>
 
-      <NavigationHistoryProvider>
+      <FavoritesProvider>
 
-        <ScrollToTop />
+        <ToastContainer />
 
-        <Navbar />
+        <NavigationHistoryProvider>
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/browse" element={<Browse />} />
-          <Route path="/categories" element={<Categories />} />
-          <Route path="/sellitems" element={<Sellitems />} />
-          <Route path="/product/:id" element={<ProductDetails />} />
-          <Route path="/favorites" element={<Favorites />} />
-          <Route path="/messages" element={<Messages />} />
-          <Route path="/notifications" element={<Notifications />} />
-          <Route path="/signin" element={<Signin />} />
-          <Route path="/signup" element={<Signup />} />
-        </Routes>
+          <ScrollToTop />
 
-        <Footer />
+          <Navbar />
 
-      </NavigationHistoryProvider>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/browse" element={<Browse />} />
+            <Route path="/categories" element={<Categories />} />
+            <Route path="/sellitems" element={<Sellitems />} />
+            <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="/favorites" element={<Favorites />} />
+            <Route path="/messages" element={<Messages />} />
+            <Route path="/notifications" element={<Notifications />} />
+            <Route path="/signin" element={<Signin />} />
+            <Route path="/signup" element={<Signup />} />
+          </Routes>
+
+          <Footer />
+
+        </NavigationHistoryProvider>
+
+
+
+      </FavoritesProvider>
     </BrowserRouter>
   )
 }

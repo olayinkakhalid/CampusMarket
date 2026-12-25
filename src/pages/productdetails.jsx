@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { useFavorites } from "../context/FavoritesContext.jsx";
 import arrowRight from '../assets/arrow-right.png'
 import {
   ChevronLeft,
@@ -606,31 +607,36 @@ const Similarlisting = [
 
 
 const productdetails = () => {
-  const { id } = useParams()
 
-  const product = products.find(item => item.id === Number(id))
+  const { toggleFavorite, isFavorite } = useFavorites();
 
-  const [selectedImage, setSelectedImage] = useState(0)
+  const { id } = useParams();
+
+  const product = products.find(item => item.id === Number(id));
+
+  const [selectedImage, setSelectedImage] = useState(0);
 
   if (!product) {
-    return <p>Product not found</p>
+    return <p>Product not found</p>;
   }
+
+  const saved = isFavorite(product.id);
 
   const nextImage = () => {
     setSelectedImage(
       selectedImage === product.images.length - 1
         ? 0
         : selectedImage + 1
-    )
-  }
+    );
+  };
 
   const previousImage = () => {
     setSelectedImage(
       selectedImage === 0
         ? product.images.length - 1
         : selectedImage - 1
-    )
-  }
+    );
+  };
 
   return (
     <div>
@@ -967,16 +973,23 @@ const productdetails = () => {
                 {/* SAVE + SHARE */}
                 <div className='flex gap-3 mt-5 items-center justify-center'>
 
-                  <button className='flex-1 flex items-center justify-center gap-1 px-3 py-3 cursor-pointer border hover:bg-gray-100 transition-all duration-300 border-[#D0CCC4] bg-[#FFFFFF] rounded-lg text-sm'>
 
-                    <Heart className='text-[#6B6B6B] h-4 w-4' />
+                  <button
+                    onClick={() => toggleFavorite(product)}
+                    className="flex-1 flex items-center justify-center gap-1 px-3 py-3 cursor-pointer border hover:bg-gray-100 transition-all duration-300 border-[#D0CCC4] bg-[#FFFFFF] rounded-lg text-sm"
+                  >
+                    <Heart
+                      className={`h-4 w-4 ${saved ? "text-[#C67A52] fill-[#C67A52]" : "text-[#6B6B6B]"
+                        }`}
+                    />
 
-                    Save item
-
+                    {saved ? "Saved" : "Save item"}
                   </button>
 
 
+
                   <button className='flex-1 flex items-center justify-center gap-1 px-3 py-3 cursor-pointer hover:bg-gray-100 transition-all duration-300 border border-[#D0CCC4] bg-[#FFFFFF] rounded-lg text-sm'>
+
 
                     <Share2 className='text-[#6B6B6B] h-4 w-4' />
 
@@ -1043,6 +1056,7 @@ const productdetails = () => {
 
             return (
               <Link
+                key={add.id}
                 to={`/product/${add.id}`}
                 className='bg-[#FFFFFF] pb-3 rounded-xl border border-[#E5E5E5] cursor-pointer hover:bg-[#FAF8F4] transition-all duration-300'
               >

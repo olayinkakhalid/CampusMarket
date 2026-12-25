@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useFavorites } from "../context/FavoritesContext.jsx";
 import Breadcrumb from '../components/Breadcrumb.jsx'
 import { Bookmark, X } from "lucide-react";
 import arrowRight from '../assets/arrow-right.png'
@@ -7,24 +7,11 @@ import { Link } from 'react-router-dom'
 
 const favorites = () => {
 
-    const [favoriteProducts, setFavoriteProducts] = useState(() => {
-        return JSON.parse(localStorage.getItem("favorites")) || []
-    })
-
-
-    const removeFavorite = (id) => {
-
-        const updatedFavorites = favoriteProducts.filter(
-            product => product.id !== id
-        )
-
-        setFavoriteProducts(updatedFavorites)
-
-        localStorage.setItem(
-            "favorites",
-            JSON.stringify(updatedFavorites)
-        )
-    }
+    const {
+        favorites: favoriteProducts,
+        removeFavorite,
+        showToast
+    } = useFavorites();
 
 
     return (
@@ -92,12 +79,10 @@ const favorites = () => {
 
                                     <button
                                         onClick={(e) => {
-
-                                            e.preventDefault()
-                                            e.stopPropagation()
-
-                                            removeFavorite(item.id)
-
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            removeFavorite(item.id);
+                                            showToast("Removed from favorites");
                                         }}
                                         className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-[#6B6B6B] hover:text-[#2C2C2C] hover:bg-white transition-colors cursor-pointer"
                                     >
